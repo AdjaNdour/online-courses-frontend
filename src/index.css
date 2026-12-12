@@ -10,3 +10,159 @@
   --color-live: #DC2626;
   --color-pink: #D98DA3;
 }
+
+html {
+  color-scheme: dark;
+  background-color: #050508;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  background-color: #050508;
+  color: #f8f5f6;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+  background-color: #fff;
+}
+
+html[data-theme="light"] body,
+html[data-theme="light"] #root {
+  background-color: #fff;
+  color: #171518;
+}
+
+html[data-theme="dark"] body,
+html[data-theme="dark"] #root {
+  background-color: #050508;
+  color: #f8f5f6;
+}
+
+html[data-theme="dark"] :is(
+  main[class~="bg-white"],
+  div[class~="min-h-screen"][class~="bg-white"]
+) {
+  background-color: #050508 !important;
+}
+
+html[data-theme="dark"] :is(
+  [class~="bg-white"],
+  [class*="bg-[#E8D5DA]"],
+  [class*="bg-[#eadde1]"],
+  [class*="bg-[#edd3d9]"],
+  [class*="bg-[#efebec]"],
+  [class*="bg-[#f1ebed]"],
+  [class*="bg-[#f2e8eb]"],
+  [class*="bg-[#f8f5f6]"]
+) {
+  background-color: #151216 !important;
+}
+
+html[data-theme="dark"] :is(
+  [class*="bg-[#F3DDE4]"],
+  [class*="bg-[#F3E8EB]"],
+  [class*="bg-[#FCE8EF]"],
+  [class*="bg-[#FFF8FA]"],
+  [class*="bg-[#fffafb]"]
+) {
+  background-color: #26191f !important;
+}
+
+html[data-theme="dark"] [class*="bg-[#F5F8F4]"] {
+  background-color: #172019 !important;
+}
+
+html[data-theme="dark"] :is(
+  [class*="text-[#1" i],
+  [class*="text-[#2" i],
+  [class*="text-[#3" i],
+  [class*="text-[#4" i],
+  [class*="text-[#5" i],
+  [class*="text-[#6" i],
+  [class*="text-[#7" i]
+) {
+  color: #eee7eb !important;
+}
+
+html[data-theme="dark"] :is(
+  [class*="text-[#8" i],
+  [class*="text-[#9" i],
+  [class*="text-[#a" i],
+  [class*="text-gray-"]
+) {
+  color: #beb5bb !important;
+}
+
+html[data-theme="dark"] :is(
+  [class*="text-[#76243E]"],
+  [class*="text-[#A95770]"],
+  [class*="text-[#7b4658]"]
+) {
+  color: #e2a8b8 !important;
+}
+
+html[data-theme="dark"] [class*="text-[#14532D]"],
+html[data-theme="dark"] [class*="text-[#a8d5b5]"] {
+  color: #a8d5b5 !important;
+}
+
+html[data-theme="dark"] [class*="text-[#10B981]"] {
+  color: #10b981 !important;
+}
+
+html[data-theme="dark"] .api-error-message {
+  border-color: #713b43 !important;
+  background-color: #2b171d !important;
+  color: #f6b6c0 !important;
+}
+
+html[data-theme="dark"] :is(
+  [class*="border-[#e4ece3]"],
+  [class*="border-[#e9dfe3]"],
+  [class*="border-[#e9e1e1]"],
+  [class*="border-[#eadde1]"],
+  [class*="border-[#eae4e5]"],
+  [class*="border-[#ebe8e8]"],
+  [class*="border-[#eee5e6]"],
+  [class*="border-[#eee7e9]"],
+  [class*="border-[#eee8eb]"],
+  [class*="border-[#f0eded]"],
+  [class*="border-[#f1edef]"],
+  [class*="border-[#f5f1f2]"]
+) {
+  border-color: #352d33 !important;
+}
+
+html[data-theme="dark"] :is(
+  [class*="from-[#ead9df]"],
+  [class*="to-[#f6efef]"]
+) {
+  --tw-gradient-from: #241a20 !important;
+  --tw-gradient-to: #171317 !important;
+}
+
+.themed-workspace {
+  --workspace-bg: #f7f5f6;
+  --workspace-surface: #fff;
+  --workspace-soft: #fbf9fa;
+  --workspace-field: #fff;
+  --workspace-border: #eee7e9;
+  --workspace-text: #171518;
+  --workspace-muted: #827c80;
+  min-height: 100%;
+  background-color: var(--workspace-bg);
+  color: var(--workspace-text);
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+}
+
