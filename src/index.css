@@ -166,3 +166,316 @@ html[data-theme="dark"] :is(
     color 200ms ease;
 }
 
+html[data-theme="light"] .login-screen {
+  background-color: #f8f6f7 !important;
+  color: #171518 !important;
+}
+
+html[data-theme="light"] .login-glow {
+  opacity: 0.12;
+}
+
+html[data-theme="light"] .login-vignette {
+  opacity: 0;
+}
+
+.login-wave-halo {
+  stroke: #8f1239;
+  stroke-width: 24;
+  opacity: 0.7;
+  filter: blur(12px);
+}
+
+.login-wave-line {
+  stroke: #b51f4a;
+  stroke-width: 3;
+  opacity: 0.9;
+  filter: drop-shadow(0 0 7px rgb(181 31 74 / 85%))
+    drop-shadow(0 0 20px rgb(143 18 57 / 70%));
+}
+
+.login-wave-core {
+  stroke: #e0445f;
+  stroke-width: 1;
+  opacity: 0.85;
+  animation: login-wave-pulse 3.8s ease-in-out infinite;
+  filter: drop-shadow(0 0 5px rgb(224 68 95 / 95%));
+}
+
+@keyframes login-wave-pulse {
+  0%,
+  100% {
+    opacity: 0.65;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+html[data-theme="light"] .login-card {
+  border-color: #e7dce0 !important;
+  background-color: rgb(255 255 255 / 84%) !important;
+  box-shadow: 0 25px 90px -48px rgb(38 23 30 / 35%);
+  color: #171518 !important;
+}
+
+html[data-theme="light"] .login-card h1 {
+  color: #171518 !important;
+}
+
+html[data-theme="light"] .login-card p,
+html[data-theme="light"] .login-card label {
+  color: #655d61 !important;
+}
+
+html[data-theme="light"] .login-field {
+  border-color: #e7dce0 !important;
+  background-color: rgb(255 255 255 / 92%) !important;
+  color: #171518 !important;
+}
+
+html[data-theme="light"] .login-field::placeholder {
+  color: #827c80;
+  opacity: 1;
+}
+
+html[data-theme="light"] .login-icon {
+  color: #827c80 !important;
+}
+
+html[data-theme="light"] .login-back {
+  border-color: #30272c;
+  background-color: rgb(23 21 24 / 92%) !important;
+  color: #fff !important;
+}
+
+html:has(.login-screen) .theme-toggle {
+  top: 0.75rem;
+  right: 0.75rem;
+  bottom: auto;
+}
+
+@media (min-width: 640px) {
+  html:has(.login-screen) .theme-toggle {
+    top: 1.25rem;
+    right: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .auth-form-side {
+    grid-column: 1;
+    min-width: 0;
+    position: relative;
+    z-index: 2;
+    transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .login-visual-panel {
+    grid-column: 2;
+    transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .auth-layout--register .auth-form-side {
+    transform: translateX(calc(100% + 3rem));
+  }
+
+  .auth-layout--register .login-visual-panel {
+    transform: translateX(calc(-100% - 3rem));
+  }
+}
+
+.auth-card--compact {
+  padding-top: 1.25rem !important;
+  padding-bottom: 1.25rem !important;
+}
+
+.auth-card--compact .login-brand {
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-bottom: 0.5rem !important;
+}
+
+.auth-card--compact .login-form {
+  margin-top: 0.75rem !important;
+}
+
+.auth-card--compact .login-form > :not([hidden]) ~ :not([hidden]) {
+  margin-top: 0.5rem;
+}
+
+.auth-card--compact .login-form .space-y-2 > :not([hidden]) ~ :not([hidden]) {
+  margin-top: 0.25rem;
+}
+
+.auth-card--compact .login-field {
+  height: 2.5rem;
+}
+
+.auth-card--compact .login-after-form {
+  margin-top: 0.75rem !important;
+  padding-top: 0.75rem !important;
+}
+
+.auth-card--compact .login-copyright {
+  margin-top: 0.75rem !important;
+}
+
+@media (max-width: 639px) and (max-height: 700px) {
+  .auth-card--compact {
+    padding-top: 0.5rem !important;
+    padding-bottom: 0.5rem !important;
+  }
+
+  .auth-card--compact header > p:last-child,
+  .auth-card--compact .login-copyright {
+    display: none;
+  }
+
+  .auth-card--compact h1 {
+    font-size: 1.4rem;
+  }
+
+  .auth-card--compact .login-brand {
+    width: 2.25rem;
+    height: 2.25rem;
+    margin-bottom: 0.35rem !important;
+  }
+
+  .auth-card--compact .login-form {
+    margin-top: 0.35rem !important;
+  }
+
+  .auth-card--compact .login-form > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 0.25rem;
+  }
+
+  .auth-card--compact .login-form .space-y-2 > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 0.125rem;
+  }
+
+  .auth-card--compact .login-field {
+    height: 2.1rem;
+  }
+
+  .auth-card--compact .login-form button {
+    min-height: 2.5rem;
+  }
+
+  .auth-card--compact .login-after-form {
+    margin-top: 0.35rem !important;
+    padding-top: 0.35rem !important;
+  }
+}
+
+@media (max-height: 700px) {
+  .login-layout {
+    padding-top: 3.5rem !important;
+  }
+
+  .login-card {
+    padding-top: 1rem !important;
+    padding-bottom: 1rem !important;
+  }
+
+  .login-brand {
+    width: 2.5rem;
+    height: 2.5rem;
+    margin-bottom: 0.5rem !important;
+  }
+
+  .login-form {
+    margin-top: 0.75rem !important;
+  }
+
+  .login-form > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 0.65rem;
+  }
+
+  .login-form .space-y-2 > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 0.25rem;
+  }
+
+  .login-field {
+    height: 2.6rem;
+  }
+
+  .login-after-form {
+    margin-top: 0.65rem !important;
+    padding-top: 0.65rem !important;
+  }
+
+  .login-copyright {
+    margin-top: 0.65rem !important;
+  }
+}
+
+@media (max-width: 639px) and (max-height: 600px) {
+  .login-layout {
+    padding-top: 2.75rem !important;
+  }
+
+  .auth-catalog-link {
+    display: none;
+  }
+
+  .auth-card--compact {
+    padding-top: 0.25rem !important;
+    padding-bottom: 0.25rem !important;
+  }
+
+  .auth-card--compact .login-brand {
+    display: none;
+  }
+
+  .auth-card--compact h1 {
+    font-size: 1.25rem;
+  }
+
+  .auth-card--compact .login-form {
+    margin-top: 0.25rem !important;
+  }
+
+  .auth-card--compact .login-form > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 0.125rem;
+  }
+
+  .auth-card--compact .login-form .space-y-2 > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 0;
+  }
+
+  .auth-card--compact .login-form label {
+    font-size: 8px;
+    line-height: 1;
+  }
+
+  .auth-card--compact .login-field {
+    height: 2rem;
+  }
+
+  .auth-card--compact .login-form button {
+    min-height: 2.25rem;
+  }
+
+  .auth-card--compact .login-after-form {
+    margin-top: 0.25rem !important;
+    padding-top: 0.25rem !important;
+  }
+
+  .auth-card--compact .login-after-form p {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-wave-core {
+    animation: none;
+    opacity: 0.85;
+  }
+
+  .auth-form-side,
+  .login-visual-panel {
+    transition: none;
+  }
+}
