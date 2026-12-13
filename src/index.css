@@ -512,3 +512,94 @@ html[data-theme="dark"] .app-header-profile {
     animation: none;
   }
 }
+html[data-theme="dark"] .course-progress-card {
+  border-color: #392f36;
+  background-color: #18151a;
+  color: #f8f3f5;
+}
+
+html[data-theme="dark"] .course-progress-track {
+  background-color: #342b31;
+}
+
+html[data-theme="dark"] .course-progress-muted {
+  color: #b8adb4;
+}
+
+html[data-theme="dark"] .course-progress-compact {
+  color: #f8f3f5;
+}
+
+html[data-theme="dark"] .course-card {
+  border-color: #392f36;
+  background-color: #18151a;
+  color: #f8f3f5;
+}
+
+html[data-theme="dark"] .course-card p {
+  color: #b8adb4;
+}
+
+html[data-theme="dark"] .themed-workspace {
+  --workspace-bg: #0e0b0f;
+  --workspace-surface: #18151a;
+  --workspace-soft: #211b20;
+  --workspace-field: #100e12;
+  --workspace-border: #392f36;
+  --workspace-text: #f8f3f5;
+  --workspace-muted: #b8adb4;
+}
+
+.themed-workspace .workspace-card,
+.themed-workspace .workspace-sidebar {
+  border-color: var(--workspace-border);
+  background-color: var(--workspace-surface);
+  color: var(--workspace-text);
+}
+
+.themed-workspace .workspace-soft {
+  border-color: var(--workspace-border);
+  background-color: var(--workspace-soft);
+  color: var(--workspace-text);
+}
+
+.themed-workspace .workspace-field {
+  border-color: var(--workspace-border);
+  background-color: var(--workspace-field);
+  color: var(--workspace-text);
+}
+
+.themed-workspace .workspace-muted {
+  color: var(--workspace-muted);
+}
+
+.themed-workspace .workspace-success {
+  background-color: #ecfdf3;
+  color: #166534;
+}
+html[data-theme="dark"] .themed-workspace .workspace-card,
+html[data-theme="dark"] .themed-workspace .workspace-sidebar,
+html[data-theme="dark"] .themed-workspace .workspace-soft,
+html[data-theme="dark"] .themed-workspace .workspace-field {
+  border-color: var(--workspace-border) !important;
+  background-color: var(--workspace-surface) !important;
+  color: var(--workspace-text);
+}
+
+html[data-theme="dark"] .themed-workspace .workspace-soft {
+  background-color: var(--workspace-soft) !important;
+}
+
+html[data-theme="dark"] .themed-workspace .workspace-field {
+  background-color: var(--workspace-field) !important;
+}
+
+html[data-theme="dark"] .themed-workspace .workspace-success {
+  background-color: #14281e !important;
+  color: #a8d5b5 !important;
+}
+
+html[data-theme="dark"] .themed-workspace .bg-emerald-100 {
+  background-color: #183326 !important;
+  color: #a8d5b5 !important;
+}
