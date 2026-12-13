@@ -492,3 +492,23 @@ html[data-theme="dark"] .app-header-profile {
   background-color: #151216;
   color: #f8f5f6;
 }
+@keyframes photo-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.floating-photo {
+  animation: photo-float 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-photo {
+    animation: none;
+  }
+}
