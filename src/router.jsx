@@ -2,7 +2,10 @@ import { Navigate, Route, Routes } from "react-router-dom";
 import Login from "./modules/auth/pages/login.tsx";
 import Inscription from "./modules/auth/pages/inscription.tsx";
 import AuthLayout from "./modules/auth/components/authLayout.tsx";
+import Courses from "./modules/courses/pages/courses.tsx";
 import Home from "./modules/home/pages/home.tsx";
+import AvailableCourses from "./modules/courses/pages/availableCourses.tsx";
+import TeacherCourses from "./modules/courses/pages/teacherCourses.tsx";
 
 function Router() {
   return (
@@ -12,6 +15,9 @@ function Router() {
         <Route path="/inscription" element={<Inscription />} />
       </Route>
       <Route path="/" element={<Home />} />
+      <Route path="/catalogue" element={<AvailableCourses />} />
+      <Route path="/courses" element={<Courses />} />
+      <Route path="/teacher/courses" element={<TeacherCourses />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
