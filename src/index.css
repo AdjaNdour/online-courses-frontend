@@ -479,3 +479,16 @@ html:has(.login-screen) .theme-toggle {
     transition: none;
   }
 }
+.app-header-profile {
+  color: #171518;
+}
+
+html[data-theme="dark"] .app-header {
+  border-color: #302b30;
+}
+
+html[data-theme="dark"] .app-header-profile {
+  border-color: #302b30;
+  background-color: #151216;
+  color: #f8f5f6;
+}
