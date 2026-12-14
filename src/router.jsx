@@ -3,6 +3,8 @@ import Login from "./modules/auth/pages/login.tsx";
 import Inscription from "./modules/auth/pages/inscription.tsx";
 import AuthLayout from "./modules/auth/components/authLayout.tsx";
 import Courses from "./modules/courses/pages/courses.tsx";
+import DetailsCourse from "./modules/details/pages/detailsCourse.tsx";
+import LessonPage from "./modules/details/pages/lessonPage.tsx";
 import Home from "./modules/home/pages/home.tsx";
 import AvailableCourses from "./modules/courses/pages/availableCourses.tsx";
 import TeacherCourses from "./modules/courses/pages/teacherCourses.tsx";
@@ -17,6 +19,11 @@ function Router() {
       <Route path="/" element={<Home />} />
       <Route path="/catalogue" element={<AvailableCourses />} />
       <Route path="/courses" element={<Courses />} />
+      <Route path="/course/:id" element={<DetailsCourse />} />
+      <Route
+        path="/course/:courseId/lesson/:lessonId"
+        element={<LessonPage />}
+      />
       <Route path="/teacher/courses" element={<TeacherCourses />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
