@@ -8,6 +8,7 @@ import LessonPage from "./modules/details/pages/lessonPage.tsx";
 import Home from "./modules/home/pages/home.tsx";
 import AvailableCourses from "./modules/courses/pages/availableCourses.tsx";
 import TeacherCourses from "./modules/courses/pages/teacherCourses.tsx";
+import Dashboard from "./modules/home/pages/dashboard.tsx";
 
 function Router() {
   return (
@@ -16,7 +17,17 @@ function Router() {
         <Route path="/login" element={<Login />} />
         <Route path="/inscription" element={<Inscription />} />
       </Route>
-      <Route path="/" element={<Home />} />
+      <Route
+        path="/"
+        element={
+          localStorage.getItem("access_token") ? (
+            <Navigate to="/dashboard" replace />
+          ) : (
+            <Home />
+          )
+        }
+      />
+      <Route path="/dashboard" element={<Dashboard />} />
       <Route path="/catalogue" element={<AvailableCourses />} />
       <Route path="/courses" element={<Courses />} />
       <Route path="/course/:id" element={<DetailsCourse />} />
