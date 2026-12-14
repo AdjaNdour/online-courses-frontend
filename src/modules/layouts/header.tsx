@@ -1,13 +1,19 @@
-import { useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import AppIcon from "../../components/appIcon";
 import Button from "../../components/button";
 import ErrorMessage from "../../components/errorMessage";
 import { useApiError } from "../../hooks/useApiError";
 import { post } from "../../modules/api";
 import { UserConnect } from "../auth/auth.interfaces";
+import { formatLiveDate, loadPlatformLives } from "../live/liveService";
+import type { PlatformLiveItem } from "../live/lives.interfaces";
 
 function Header(user: UserConnect) {
   const nav = useNavigate();
   const { error, handleError, clearError } = useApiError();
+  const [notifOpen, setNotifOpen] = useState(false);
+  const [lives, setLives] = useState<PlatformLiveItem[]>([]);
 
   const firstName = user.name.trim().split(/\s+/)[0] || "Bienvenue";
   const initials = user.name
@@ -29,6 +35,31 @@ function Header(user: UserConnect) {
     month: "long",
   }).format(new Date());
 
+  // Charge les lives de la plateforme pour notifier tous les apprenants
+  useEffect(() => {
+    if (!localStorage.getItem("access_token")) return;
+    let active = true;
+
+    async function fetchNotifications() {
+      try {
+        const items = await loadPlatformLives();
+        if (active) setLives(items);
+      } catch {
+        // Silencieux dans l'en-tête pour ne pas gêner la navigation
+      }
+    }
+
+    void fetchNotifications();
+    const intervalId = window.setInterval(() => {
+      void fetchNotifications();
+    }, 20000);
+
+    return () => {
+      active = false;
+      window.clearInterval(intervalId);
+    };
+  }, []);
+
   async function logout() {
     clearError();
 
@@ -41,6 +72,24 @@ function Header(user: UserConnect) {
     } catch (error) {
       handleError(error);
     }
+  }
+
+  function openLiveFromNotif(item: PlatformLiveItem) {
+    setNotifOpen(false);
+    if (
+      item.isCreator ||
+      (item.session.accessType === "enrolled" && item.isEnrolled)
+    ) {
+      nav(`/course/${item.course.id}/live/${item.session.id}`, {
+        state: { session: item.session },
+      });
+      return;
+    }
+    if (item.session.accessType === "enrolled" && !item.isEnrolled) {
+      nav("/lives");
+      return;
+    }
+    nav(`/live/join/${encodeURIComponent(item.session.slug)}`);
   }
 
   return (
@@ -78,6 +127,97 @@ function Header(user: UserConnect) {
               </span>
             </span>
           </div>
+          <button
+            className="relative grid size-[38px] shrink-0 place-items-center rounded-[11px] border border-[#ebe8e8] bg-white text-[#655d61] transition hover:border-[#D98DA3] max-sm:size-[35px]"
+            id="notificationButton"
+            type="button"
+            onClick={() => setNotifOpen((open) => !open)}
+            aria-expanded={notifOpen}
+            aria-label={`Notifications (${lives.length} lives disponibles)`}
+          >
+            <svg
+              width="17"
+              height="17"
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"
+                stroke="currentColor"
+                strokeWidth="1.7"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+            {lives.length > 0 && (
+              <span className="absolute -right-1 -top-1 grid min-w-[17px] h-[17px] place-items-center rounded-full bg-[#76243E] px-1 text-[9px] font-extrabold text-white">
+                {lives.length}
+              </span>
+            )}
+          </button>
+
+          {notifOpen && (
+            <div className="workspace-card absolute right-0 top-full z-40 mt-2 w-80 overflow-hidden rounded-2xl border border-[#eee7e9] bg-white shadow-2xl">
+              <div className="flex items-center justify-between border-b border-[#eee7e9] px-4 py-3">
+                <p className="text-xs font-extrabold">Lives sur la plateforme</p>
+                <Link
+                  to="/lives"
+                  onClick={() => setNotifOpen(false)}
+                  className="text-[10px] font-bold text-[#76243E] no-underline hover:underline"
+                >
+                  Tout voir
+                  <AppIcon name="arrow-right" className="ml-1 inline size-3" />
+                </Link>
+              </div>
+              {lives.length === 0 ? (
+                <p className="p-4 text-center text-xs text-[#827c80]">
+                  Aucun live en cours ou programmé.
+                </p>
+              ) : (
+                <ul className="max-h-72 divide-y divide-[#f3eef0] overflow-y-auto">
+                  {lives.slice(0, 6).map((item) => (
+                    <li key={item.session.id}>
+                      <button
+                        type="button"
+                        onClick={() => openLiveFromNotif(item)}
+                        className="flex w-full items-start justify-between gap-3 px-4 py-3 text-left transition hover:bg-[#FCE8EF]/50"
+                      >
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-1.5">
+                            <span
+                              className={`size-2 rounded-full ${
+                                item.session.status === "live"
+                                  ? "animate-pulse bg-red-600"
+                                  : "bg-[#76243E]"
+                              }`}
+                            />
+                            <p className="truncate text-xs font-bold">
+                              {item.session.title}
+                            </p>
+                          </div>
+                          <p className="mt-1 truncate text-[10px] text-[#827c80]">
+                            {item.course.title} ·{" "}
+                            {formatLiveDate(item.session.scheduledAt)}
+                          </p>
+                        </div>
+                        <span className="shrink-0 rounded-full bg-[#FCE8EF] px-2 py-1 text-[9px] font-bold text-[#76243E]">
+                          {item.isCreator ||
+                          item.session.accessType === "public" ||
+                          (item.session.accessType === "enrolled" &&
+                            item.isEnrolled)
+                            ? "Entrer"
+                            : item.session.accessType === "enrolled"
+                              ? "Inscrits"
+                              : "Demander"}
+                        </span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          )}
 
           {localStorage.length === 0 ? (
             <Button libelle="login" event={() => nav("/login")} />

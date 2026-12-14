@@ -9,6 +9,7 @@ import CourseProgressCard from "../../courses/components/courseProgressCard";
 import DetailsModuleCard from "../components/detailsModuleCard";
 import DetailsAsideCard from "../components/detailsAsideCard";
 import DetailsFooterSection from "../components/detailsFooterSection";
+import CourseLives from "../../live/components/courseLives";
 
 type LiveUser = {
   id: string;
@@ -152,6 +153,7 @@ function DetailsCourse() {
               ))}
             </div>
           </section>
+          <CourseLives course={course} isEnrolled={Boolean(enrollment)} />
           <DetailsFooterSection />
         </div>
 

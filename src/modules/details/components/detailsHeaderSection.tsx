@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import AppIcon from "../../../components/appIcon";
 import { Course } from "../../courses/courses.interfaces";
+import LiveQuickActions from "../../live/components/liveQuickActions";
 
 function DetailsHeaderSection(course: Course) {
   let currentUser: { id?: string; role?: string } | null = null;
@@ -72,6 +73,7 @@ function DetailsHeaderSection(course: Course) {
                       <AppIcon name="pencil" className="size-4" />
                       Modifier mon cours
                     </Link>
+                    <LiveQuickActions course={course} />
                   </div>
                 )}
               </div>
