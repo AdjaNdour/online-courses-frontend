@@ -8,6 +8,10 @@ import LessonPage from "./modules/details/pages/lessonPage.tsx";
 import Home from "./modules/home/pages/home.tsx";
 import AvailableCourses from "./modules/courses/pages/availableCourses.tsx";
 import TeacherCourses from "./modules/courses/pages/teacherCourses.tsx";
+import LiveSchedule from "./modules/live/pages/liveSchedule.tsx";
+import LiveSessionPage from "./modules/live/pages/liveSession.tsx";
+import LiveInvitePage from "./modules/live/pages/liveInvite.tsx";
+import LivesHub from "./modules/live/pages/livesHub.tsx";
 import Dashboard from "./modules/home/pages/dashboard.tsx";
 
 function Router() {
@@ -35,6 +39,16 @@ function Router() {
         path="/course/:courseId/lesson/:lessonId"
         element={<LessonPage />}
       />
+      <Route
+        path="/course/:courseId/live/new"
+        element={<LiveSchedule />}
+      />
+      <Route
+        path="/course/:courseId/live/:sessionId"
+        element={<LiveSessionPage />}
+      />
+      <Route path="/live/join/:slug" element={<LiveInvitePage />} />
+      <Route path="/lives" element={<LivesHub />} />
       <Route path="/teacher/courses" element={<TeacherCourses />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
